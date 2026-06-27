@@ -1,0 +1,1709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlobalBridge | Import & Export Solutions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+          --bg: #0d1117;
+          --card: #111827;
+          --muted: #94a3b8;
+          --text: #e5e7eb;
+          --accent: #4fd1c5;
+          --accent-2: #7c3aed;
+          --border: #1f2937;
+          --shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+          --radius: 14px;
+          font-family: "Inter", system-ui, -apple-system, sans-serif;
+          color: var(--text);
+          background: var(--bg);
+        }
+        
+        /* Auto Color Changing Theme - Cream and Light Blue */
+        @keyframes themeGradient {
+          0% { background: linear-gradient(135deg, #fef3c7, #dbeafe); }
+          25% { background: linear-gradient(135deg, #dbeafe, #e0e7ff); }
+          50% { background: linear-gradient(135deg, #e0e7ff, #fef3c7); }
+          75% { background: linear-gradient(135deg, #fef3c7, #dbeafe); }
+          100% { background: linear-gradient(135deg, #fef3c7, #dbeafe); }
+        }
+        
+        .logo, .btn, .advantage-icon, .certificate-icon, .value-icon, .dot.active {
+          background: linear-gradient(135deg, #3b82f6, #60a5fa, #93c5fd, #dbeafe, #fef3c7, #fde68a);
+          background-size: 300% 300%;
+          animation: themeGradient 12s ease infinite;
+        }
+        
+        .topbar { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); }
+        .card, .product-card, .advantage-card, .value-card, .certificate-card, .service-card { background: #ffffff; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05); }
+        .modal-content { background: #ffffff; }
+        input, textarea { background: #f8fafc; color: #1e293b; border-color: #e2e8f0; }
+        .toast { background: #ffffff; border-color: #e2e8f0; color: #1e293b; }
+        *,*::before,*::after { box-sizing: border-box; }
+        body { margin: 0; background: radial-gradient(circle at 20% 20%, rgba(79, 209, 197, 0.12), transparent 32%), radial-gradient(circle at 80% 0%, rgba(124, 58, 237, 0.12), transparent 30%), var(--bg); color: var(--text); }
+        a { color: inherit; text-decoration: none; }
+        img { max-width: 100%; }
+        .topbar { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(10px); background: rgba(13, 17, 23, 0.8); border-bottom: 1px solid var(--border); }
+        .topbar-inner { max-width: 1200px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; }
+        .brand { display: flex; align-items: center; gap: 12px; }
+        .logo { width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); display: grid; place-items: center; font-weight: 700; }
+        .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
+        .name { font-weight: 700; }
+        .tagline { color: var(--muted); font-size: 13px; }
+        .nav { display: flex; gap: 18px; align-items: center; }
+        .nav a { color: var(--muted); font-weight: 500; transition: color 0.2s ease; }
+        .nav a:hover { color: #fff; }
+        .nav-toggle { display: none; background: none; border: 0; padding: 8px; flex-direction: column; gap: 4px; }
+        .nav-toggle span { width: 20px; height: 2px; background: #fff; display: block; }
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 16px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.1); color: #fff; font-weight: 600; background: linear-gradient(135deg, var(--accent), var(--accent-2)); transition: transform 0.15s ease, box-shadow 0.15s ease; box-shadow: 0 10px 30px rgba(79, 209, 197, 0.2); cursor: pointer; }
+        .btn:hover { transform: translateY(-1px); box-shadow: 0 12px 36px rgba(124, 58, 237, 0.25); }
+        .btn-ghost { background: transparent; border-color: var(--border); box-shadow: none; }
+        .btn-lg { padding: 14px 22px; }
+        .btn-sm { padding: 10px 14px; }
+        .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+        .btn-success { background: linear-gradient(135deg, #10b981, #059669); }
+        .btn-danger { background: linear-gradient(135deg, #ef4444, #dc2626); }
+        .btn-block { width: 100%; margin-top: 16px; }
+        .eyebrow { letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); font-weight: 700; font-size: 12px; }
+        .lede { color: var(--muted); }
+        .section-header { text-align: center; max-width: 780px; margin: 0 auto 28px; }
+        .section-header h2 { font-size: clamp(28px, 2vw + 12px, 38px); margin: 6px 0 10px; }
+        .footer { border-top: 1px solid var(--border); background: #0b0f18; padding: 30px 20px; }
+        .footer-top { max-width: 1200px; margin: 0 auto 20px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; }
+        .footer-copy { color: var(--muted); max-width: 520px; }
+        .footer-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+        .footer-label { text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-size: 12px; margin: 0 0 8px; }
+        .footer-links a { color: #fff; display: block; padding: 4px 0; }
+        .footer-bottom { max-width: 1200px; margin: 0 auto; border-top: 1px solid var(--border); padding-top: 12px; display: flex; justify-content: space-between; align-items: center; color: var(--muted); flex-wrap: wrap; gap: 12px; }
+        .toast { position: fixed; bottom: 20px; right: 20px; padding: 12px 16px; background: #0f172a; border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow); opacity: 0; transform: translateY(10px); transition: opacity 0.2s ease, transform 0.2s ease; pointer-events: none; z-index: 2000; }
+        .toast.visible { opacity: 1; transform: translateY(0); }
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.8); backdrop-filter: blur(5px); align-items: center; justify-content: center; }
+        .modal[style*="flex"] { display: flex !important; }
+        .modal-content { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 30px; max-width: 500px; width: 90%; max-height: 90vh; overflow-y: auto; box-shadow: var(--shadow); position: relative; }
+        .close-modal { position: absolute; top: 15px; right: 20px; font-size: 28px; font-weight: bold; color: var(--muted); cursor: pointer; transition: color 0.2s; }
+        .close-modal:hover { color: #fff; }
+        .modal-content h2 { margin-top: 0; margin-bottom: 20px; }
+        .modal-switch { margin-top: 15px; text-align: center; color: var(--muted); }
+        .modal-switch a { color: var(--accent); text-decoration: underline; cursor: pointer; }
+        label { display: grid; gap: 6px; font-weight: 600; font-size: 14px; }
+        input, textarea { width: 100%; border-radius: 10px; border: 1px solid var(--border); background: #0b1220; color: #fff; padding: 10px 12px; font-size: 14px; font-family: inherit; }
+        textarea { resize: vertical; min-height: 100px; }
+        .hero-banner { position: relative; width: 100%; height: 600px; overflow: hidden; margin-top: 0; }
+        .banner-slider { position: relative; width: 100%; height: 100%; }
+        .banner-slide { position: absolute; width: 100%; height: 100%; opacity: 0; transition: opacity 1s ease-in-out; display: flex; align-items: center; justify-content: center; background-size: cover; background-position: center; }
+        .banner-slide[data-banner="1"] { background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1518977822534-7049a61ee0c2?w=1600&h=900&fit=crop'); }
+        .banner-slide[data-banner="2"] { background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1605027990121-cbae87354924?w=1600&h=900&fit=crop'); }
+        .banner-slide[data-banner="3"] { background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=1600&h=900&fit=crop'); }
+        .banner-slide[data-banner="4"] { background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&h=900&fit=crop'); }
+        .banner-slide[data-banner="5"] { background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1628088062854-d1870b4376d3?w=1600&h=900&fit=crop'); }
+        .banner-slide.active { opacity: 1; }
+        .banner-content { text-align: center; padding: 40px; max-width: 900px; background: rgba(255, 255, 255, 0.95); border-radius: var(--radius); backdrop-filter: blur(10px); }
+        .banner-content h1 { font-size: clamp(32px, 5vw, 56px); margin-bottom: 20px; color: #1e293b; }
+        .banner-content p { font-size: clamp(16px, 2vw, 20px); color: #475569; margin-bottom: 30px; line-height: 1.6; }
+        .banner-dots { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; }
+        .dot { width: 12px; height: 12px; border-radius: 50%; background: rgba(255, 255, 255, 0.3); cursor: pointer; transition: background 0.3s; }
+        .dot.active { background: var(--accent); }
+        .category-banners { max-width: 1200px; margin: 60px auto; padding: 0 20px; }
+        .category-banners-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+        .category-banner-card { position: relative; height: 300px; border-radius: var(--radius); overflow: hidden; cursor: pointer; transition: transform 0.3s; }
+        .category-banner-card:hover { transform: translateY(-5px); }
+        .category-banner-card img { width: 100%; height: 100%; object-fit: cover; }
+        .category-banner-overlay { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); padding: 30px 20px 20px; color: #fff; }
+        .category-banner-overlay h3 { margin: 0 0 8px; font-size: 24px; }
+        .category-banner-overlay p { margin: 0; opacity: 0.9; }
+        .company-info-section { max-width: 1200px; margin: 80px auto; padding: 60px 20px; background: #ffffff; border-radius: var(--radius); box-shadow: var(--shadow); }
+        .company-info-section h2 { color: var(--accent); margin-bottom: 24px; }
+        .company-info-section p { line-height: 1.8; margin-bottom: 16px; color: #475569; }
+        .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 40px; }
+        .info-card { background: #f8fafc; padding: 24px; border-radius: var(--radius); border-left: 4px solid var(--accent); }
+        .info-card h3 { margin-top: 0; color: var(--accent); }
+        .info-card p { margin-bottom: 0; }
+        .advantages { max-width: 1200px; margin: 60px auto; padding: 0 20px; }
+        .advantages-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .advantage-card { background: #0f172a; border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; text-align: center; transition: transform 0.3s, box-shadow 0.3s; opacity: 0; transform: translateY(30px); }
+        .advantage-card.animate { opacity: 1; transform: translateY(0); animation: fadeInUp 0.6s ease-out; }
+        .advantage-card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(79, 209, 197, 0.2); }
+        .advantage-icon { width: 60px; height: 60px; margin: 0 auto 16px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-2)); display: flex; align-items: center; justify-content: center; font-size: 24px; color: #fff; }
+        .advantage-card h3 { margin: 0 0 10px; font-size: 20px; }
+        .advantage-card p { color: var(--muted); margin: 0; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .contact-info { max-width: 1200px; margin: 60px auto; padding: 0 20px; }
+        .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; }
+        .contact-item { background: #0f172a; border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; text-align: center; }
+        .contact-item i { font-size: 32px; color: var(--accent); margin-bottom: 16px; }
+        .contact-item h3 { margin: 0 0 12px; }
+        .contact-item p { color: var(--muted); margin: 0; line-height: 1.6; }
+        .why-choose-us { max-width: 1200px; margin: 60px auto; padding: 0 20px; }
+        .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; }
+        .why-item { background: #0f172a; border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; opacity: 0; transform: translateX(-30px); transition: transform 0.3s; }
+        .why-item.animate { opacity: 1; transform: translateX(0); animation: slideInLeft 0.6s ease-out; }
+        .why-item:hover { transform: translateX(5px); }
+        .why-number { font-size: 48px; font-weight: 700; color: var(--accent); margin-bottom: 12px; }
+        .why-item h3 { margin: 0 0 10px; }
+        .why-item p { color: var(--muted); margin: 0; }
+        @keyframes slideInLeft { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: translateX(0); } }
+        .feedback-section { max-width: 800px; margin: 60px auto; padding: 0 20px; }
+        .feedback-form { background: #0f172a; border: 1px solid var(--border); border-radius: var(--radius); padding: 30px; }
+        .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+        .cart-modal { max-width: 600px; }
+        .cart-item { display: grid; grid-template-columns: 60px 1fr auto auto auto; gap: 16px; align-items: center; padding: 16px; border-bottom: 1px solid var(--border); }
+        .cart-item-image { width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; }
+        .cart-item-image img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; }
+        .cart-item-info h4 { margin: 0 0 4px; }
+        .cart-item-info p { margin: 0; color: var(--muted); font-size: 14px; }
+        .cart-item-controls { display: flex; align-items: center; gap: 12px; }
+        .qty-btn { width: 30px; height: 30px; border: 1px solid var(--border); background: #0f172a; color: #fff; border-radius: 6px; cursor: pointer; transition: background 0.2s; }
+        .qty-btn:hover { background: var(--accent); }
+        .qty { min-width: 30px; text-align: center; }
+        .cart-item-total { font-weight: 700; color: var(--accent); }
+        .remove-item { background: transparent; border: none; color: #ef4444; cursor: pointer; font-size: 18px; padding: 5px; }
+        .empty-cart { text-align: center; padding: 40px; color: var(--muted); }
+        .cart-total { margin-top: 20px; padding-top: 20px; border-top: 2px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+        .cart-total p { font-size: 24px; font-weight: 700; margin: 0; }
+        .products-section { max-width: 1200px; margin: 60px auto; padding: 0 20px; }
+        .category-tabs { display: flex; gap: 12px; margin-bottom: 30px; flex-wrap: wrap; justify-content: center; }
+        .category-tab { padding: 10px 20px; border: 1px solid var(--border); background: #0f172a; color: var(--text); border-radius: 999px; cursor: pointer; transition: all 0.3s; font-weight: 500; font-family: inherit; }
+        .category-tab:hover, .category-tab.active { background: linear-gradient(135deg, var(--accent), var(--accent-2)); border-color: transparent; color: #fff; }
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
+        .product-card { background: #0f172a; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: transform 0.3s, box-shadow 0.3s; cursor: pointer; }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(79, 209, 197, 0.2); }
+        .product-image { width: 100%; height: 200px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, rgba(79, 209, 197, 0.1), rgba(124, 58, 237, 0.1)); overflow: hidden; position: relative; }
+        .product-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+        .product-card:hover .product-image img { transform: scale(1.1); }
+        .product-info { padding: 20px; }
+        .product-info h3 { margin: 0 0 8px; font-size: 20px; }
+        .product-description { color: var(--muted); font-size: 14px; margin: 0 0 16px; line-height: 1.5; }
+        .product-footer { display: flex; justify-content: space-between; align-items: center; }
+        .product-price { font-size: 24px; font-weight: 700; color: var(--accent); }
+        .product-modal { max-width: 700px; }
+        .product-detail { display: grid; grid-template-columns: 200px 1fr; gap: 30px; }
+        .product-detail-image { width: 200px; height: 200px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, rgba(79, 209, 197, 0.1), rgba(124, 58, 237, 0.1)); border-radius: var(--radius); overflow: hidden; }
+        .product-detail-image img { width: 100%; height: 100%; object-fit: cover; }
+        .product-detail-info h2 { margin-top: 0; }
+        .product-category { color: var(--accent); text-transform: capitalize; margin-bottom: 12px; }
+        .product-detail-specs { margin: 20px 0; }
+        .product-detail-specs p { margin: 8px 0; }
+        .certificates-section { max-width: 1200px; margin: 60px auto; padding: 0 20px; }
+        .certificates-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+        .certificate-card { background: #0f172a; border: 1px solid var(--border); border-radius: var(--radius); padding: 30px; text-align: center; transition: transform 0.3s; }
+        .certificate-card:hover { transform: translateY(-5px); }
+        .certificate-icon { width: 80px; height: 80px; margin: 0 auto 20px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-2)); display: flex; align-items: center; justify-content: center; font-size: 36px; color: #fff; }
+        .certificate-card h3 { margin: 0 0 12px; font-size: 22px; }
+        .cert-date, .cert-org { color: var(--muted); font-size: 14px; margin: 8px 0; }
+        .certificate-image { width: 100%; height: 200px; overflow: hidden; border-radius: var(--radius) var(--radius) 0 0; margin: -30px -30px 20px -30px; }
+        .certificate-image img { width: 100%; height: 100%; object-fit: cover; }
+        .page-section { min-height: 100vh; padding-top: 20px; }
+        .about-hero { max-width: 1200px; margin: 40px auto; padding: 0 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+        .about-hero-image { border-radius: var(--radius); overflow: hidden; }
+        .about-hero-image img { width: 100%; height: 100%; object-fit: cover; }
+        .about-content-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+        .about-image { border-radius: var(--radius); overflow: hidden; }
+        .about-image img { width: 100%; height: 100%; object-fit: cover; }
+        .about-section { max-width: 1200px; margin: 60px auto; padding: 0 20px; }
+        .about-mission, .about-vision { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; margin: 40px 0; }
+        .values-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 40px; }
+        .value-card { background: #0f172a; border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; text-align: center; transition: transform 0.3s; }
+        .value-card:hover { transform: translateY(-5px); }
+        .value-icon { width: 60px; height: 60px; margin: 0 auto 16px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-2)); display: flex; align-items: center; justify-content: center; font-size: 24px; color: #fff; }
+        .value-card h3 { margin: 0 0 12px; }
+        .value-card p { color: var(--muted); margin: 0; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: 40px; }
+        .gallery-item { border-radius: var(--radius); overflow: hidden; background: #0f172a; border: 1px solid var(--border); }
+        .gallery-item img { width: 100%; height: 250px; object-fit: cover; }
+        .gallery-item p { padding: 16px; margin: 0; text-align: center; font-weight: 600; }
+        .home-intro { max-width: 1200px; margin: 60px auto; padding: 0 20px; }
+        .intro-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; margin-top: 40px; }
+        .intro-card { background: #0f172a; border: 1px solid var(--border); border-radius: var(--radius); padding: 30px; text-align: center; transition: transform 0.3s; }
+        .intro-card:hover { transform: translateY(-5px); }
+        .intro-card i { font-size: 48px; color: var(--accent); margin-bottom: 16px; }
+        .intro-card h3 { margin: 0 0 12px; }
+        .intro-card p { color: var(--muted); margin: 0; }
+        .services-grid { max-width: 1200px; margin: 40px auto; padding: 0 20px; display: grid; gap: 40px; }
+        .service-card { background: #0f172a; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+        .service-image { width: 100%; height: 100%; min-height: 300px; overflow: hidden; }
+        .service-image img { width: 100%; height: 100%; object-fit: cover; }
+        .service-content { padding: 30px; }
+        .service-content h3 { margin-top: 0; font-size: 24px; }
+        .service-content ul { list-style: none; padding: 0; margin: 16px 0 0; }
+        .service-content ul li { padding: 8px 0; color: var(--muted); padding-left: 20px; position: relative; }
+        .service-content ul li:before { content: "✓"; position: absolute; left: 0; color: var(--accent); font-weight: bold; }
+        .nav-link { cursor: pointer; }
+        .nav-link.active { color: var(--accent); }
+        .strip { background: linear-gradient(135deg, rgba(79, 209, 197, 0.08), rgba(124, 58, 237, 0.08)); padding: 60px 20px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+        .strip-inner { max-width: 1200px; margin: 0 auto; display: grid; gap: 24px; }
+        .stats { max-width: 1200px; margin: 60px auto; padding: 0 20px; }
+        .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+        .stat { padding: 16px; border: 1px solid var(--border); border-radius: var(--radius); background: #0f172a; }
+        .stat-value { font-size: 28px; margin: 0 0 4px; }
+        .stat-label { color: var(--muted); margin: 0; }
+        @media (max-width: 960px) {
+          .nav { display: none; position: absolute; top: 62px; right: 16px; background: #0f172a; border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; box-shadow: var(--shadow); flex-direction: column; align-items: flex-start; }
+          .nav.open { display: flex; }
+          .nav-toggle { display: flex; }
+          .footer-top { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+          .hero-banner { height: 400px; }
+          .cart-item { grid-template-columns: 1fr; gap: 12px; }
+          .product-detail { grid-template-columns: 1fr; }
+          .about-hero, .about-content-grid, .about-mission, .about-vision { grid-template-columns: 1fr; }
+          .service-card { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Login</h2>
+            <form id="loginForm">
+                <label>Email<input type="email" name="email" required></label>
+                <label>Password<input type="password" name="password" required></label>
+                <button type="submit" class="btn btn-primary">Login</button>
+                <p class="modal-switch">Don't have an account? <a href="javascript:void(0)" id="showRegister">Register</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Register</h2>
+            <form id="registerForm">
+                <label>Full Name<input type="text" name="name" required></label>
+                <label>Email<input type="email" name="email" required></label>
+                <label>Company Name<input type="text" name="company" required></label>
+                <label>Password<input type="password" name="password" required></label>
+                <label>Confirm Password<input type="password" name="confirmPassword" required></label>
+                <button type="submit" class="btn btn-primary">Register</button>
+                <p class="modal-switch">Already have an account? <a href="javascript:void(0)" id="showLogin">Login</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main App (hidden until login) -->
+    <div id="app" style="display: none;">
+        <header class="topbar">
+            <div class="topbar-inner">
+                <div class="brand">
+                    <div class="logo">GB</div>
+                    <div class="brand-text">
+                        <span class="name">GlobalBridge</span>
+                        <span class="tagline">Import & Export Partners</span>
+                    </div>
+                </div>
+                <nav class="nav">
+                    <a href="javascript:void(0)" data-section="home" class="nav-link active">Home</a>
+                    <a href="javascript:void(0)" data-section="products" class="nav-link">Products</a>
+                    <a href="javascript:void(0)" data-section="services" class="nav-link">Services</a>
+                    <a href="javascript:void(0)" data-section="about" class="nav-link">About Us</a>
+                    <a href="javascript:void(0)" data-section="certificates" class="nav-link">Certificates</a>
+                    <a href="javascript:void(0)" id="cartLink"><i class="fas fa-shopping-cart"></i> Cart (<span id="cartCount">0</span>)</a>
+                    <a href="javascript:void(0)" id="logoutBtn" class="btn btn-sm">Logout</a>
+                </nav>
+                <button class="nav-toggle" aria-label="Toggle navigation">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </header>
+
+        <main>
+            <!-- Home Section -->
+            <section class="page-section" id="home-section">
+            <!-- Hero Banner Section -->
+            <section class="hero-banner" id="home">
+                <div class="banner-slider">
+                    <div class="banner-slide active" data-banner="1">
+                        <div class="banner-content">
+                            <h1>Welcome to GlobalBridge</h1>
+                            <p>Your trusted partner for global import & export solutions. With 20+ years of experience, we've built a reputation for excellence in international trade. From sourcing to delivery, we handle every step of your export journey with precision and care.</p>
+                            <a href="javascript:void(0)" onclick="showSection('products')" class="btn btn-lg">Explore Products</a>
+                        </div>
+                    </div>
+                    <div class="banner-slide" data-banner="2">
+                        <div class="banner-content">
+                            <h1>Fresh Fruits Export</h1>
+                            <p>Farm-fresh fruits delivered worldwide with care. We source directly from certified farms and use advanced cold chain logistics to ensure your fruits arrive fresh and delicious. From mangoes to apples, we export premium quality fruits globally.</p>
+                            <a href="javascript:void(0)" onclick="showSection('products')" class="btn btn-lg">Shop Fruits</a>
+                        </div>
+                    </div>
+                    <div class="banner-slide" data-banner="3">
+                        <div class="banner-content">
+                            <h1>Authentic Indian Spices</h1>
+                            <p>Premium quality spices sourced directly from India. Our spices are hand-picked, sun-dried, and ground using traditional methods. We export turmeric, cardamom, cumin, and more to spice up kitchens worldwide with authentic Indian flavors.</p>
+                            <a href="javascript:void(0)" onclick="showSection('products')" class="btn btn-lg">Shop Spices</a>
+                        </div>
+                    </div>
+                    <div class="banner-slide" data-banner="4">
+                        <div class="banner-content">
+                            <h1>Premium Dehydrated Vegetables</h1>
+                            <p>Export quality dehydrated vegetables with extended shelf life. Our state-of-the-art dehydration process preserves nutrients while extending shelf life up to 2 years. Perfect for international markets seeking quality and convenience.</p>
+                            <a href="javascript:void(0)" onclick="showSection('products')" class="btn btn-lg">Shop Vegetables</a>
+                        </div>
+                    </div>
+                    <div class="banner-slide" data-banner="5">
+                        <div class="banner-content">
+                            <h1>Quality Nuts & Dry Fruits</h1>
+                            <p>Premium selection of nuts and dry fruits for export. From California almonds to Medjool dates, we offer the finest quality nuts and dry fruits. All products are carefully selected, processed, and packaged to meet international quality standards.</p>
+                            <a href="javascript:void(0)" onclick="showSection('products')" class="btn btn-lg">Shop Nuts</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="banner-dots">
+                    <span class="dot active" data-slide="0"></span>
+                    <span class="dot" data-slide="1"></span>
+                    <span class="dot" data-slide="2"></span>
+                    <span class="dot" data-slide="3"></span>
+                    <span class="dot" data-slide="4"></span>
+                </div>
+            </section>
+            
+            <!-- Category Banners -->
+            <section class="category-banners">
+                <div class="section-header">
+                    <h2>Shop by Category</h2>
+                    <p class="lede">Browse our premium product categories</p>
+                </div>
+                <div class="category-banners-grid">
+                    <div class="category-banner-card" onclick="showSection('products'); setTimeout(function() { var btn = document.querySelector('[data-category=&quot;fruits&quot;]'); if(btn) btn.click(); }, 100);">
+                        <img src="https://images.unsplash.com/photo-1605027990121-cbae87354924?w=600&h=400&fit=crop" alt="Fresh Fruits">
+                        <div class="category-banner-overlay">
+                            <h3>Fresh Fruits</h3>
+                            <p>Premium quality fresh fruits for export</p>
+                        </div>
+                    </div>
+                    <div class="category-banner-card" onclick="showSection('products'); setTimeout(function() { var btn = document.querySelector('[data-category=&quot;vegetables&quot;]'); if(btn) btn.click(); }, 100);">
+                        <img src="https://images.unsplash.com/photo-1518977822534-7049a61ee0c2?w=600&h=400&fit=crop" alt="Dehydrated Vegetables">
+                        <div class="category-banner-overlay">
+                            <h3>Dehydrated Vegetables</h3>
+                            <p>Long shelf life, premium quality</p>
+                        </div>
+                    </div>
+                    <div class="category-banner-card" onclick="showSection('products'); setTimeout(function() { var btn = document.querySelector('[data-category=&quot;spices&quot;]'); if(btn) btn.click(); }, 100);">
+                        <img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=600&h=400&fit=crop" alt="Indian Spices">
+                        <div class="category-banner-overlay">
+                            <h3>Indian Spices</h3>
+                            <p>Authentic spices from India</p>
+                        </div>
+                    </div>
+                    <div class="category-banner-card" onclick="showSection('products'); setTimeout(function() { var btn = document.querySelector('[data-category=&quot;nuts&quot;]'); if(btn) btn.click(); }, 100);">
+                        <img src="https://images.unsplash.com/photo-1628088062854-d1870b4376d3?w=600&h=400&fit=crop" alt="Nuts & Dry Fruits">
+                        <div class="category-banner-overlay">
+                            <h3>Nuts & Dry Fruits</h3>
+                            <p>Premium selection for export</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Additional Home Content -->
+            <section class="home-intro">
+                <div class="section-header">
+                    <h2>Your Gateway to Global Markets</h2>
+                    <p class="lede">We connect quality producers with international buyers, ensuring seamless trade operations</p>
+                </div>
+                <div class="intro-grid">
+                    <div class="intro-card">
+                        <i class="fas fa-globe-americas"></i>
+                        <h3>Global Network</h3>
+                        <p>Established partnerships across 50+ countries with reliable shipping and distribution networks</p>
+                    </div>
+                    <div class="intro-card">
+                        <i class="fas fa-check-circle"></i>
+                        <h3>Quality Assured</h3>
+                        <p>Every product undergoes rigorous quality checks and meets international certification standards</p>
+                    </div>
+                    <div class="intro-card">
+                        <i class="fas fa-shipping-fast"></i>
+                        <h3>Fast & Reliable</h3>
+                        <p>98% on-time delivery rate with multiple shipping options including sea, air, and road transport</p>
+                    </div>
+                    <div class="intro-card">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>Fully Certified</h3>
+                        <p>ISO 9001, HACCP, Organic, and Fair Trade certified operations for your peace of mind</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Company Information Section -->
+            <section class="company-info-section">
+                <h2>About GlobalBridge - Your Trusted Export Partner</h2>
+                <p>
+                    GlobalBridge is a leading international trade company specializing in the export of premium agricultural products. 
+                    Founded in 2003, we have established ourselves as a trusted name in global food trading with over two decades 
+                    of experience connecting quality producers with international markets.
+                </p>
+                <p>
+                    Our company operates with a mission to bridge the gap between quality producers and global markets by providing 
+                    reliable, efficient, and compliant export solutions. We are committed to maintaining the highest standards of 
+                    quality, integrity, and customer service while fostering sustainable trade practices.
+                </p>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h3>Our Expertise</h3>
+                        <p>With 20+ years of experience in food trading, we have developed deep expertise across multiple product categories including fresh fruits, dehydrated vegetables, authentic Indian spices, and premium nuts. Our team understands the nuances of international trade regulations and quality standards.</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>Quality Assurance</h3>
+                        <p>Every product that leaves our facility undergoes rigorous quality control checks. We maintain ISO 9001:2015 certification and follow HACCP guidelines to ensure food safety. Our quality assurance team works round the clock to maintain our high standards.</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>Global Reach</h3>
+                        <p>We export to over 50 countries worldwide, with established partnerships in Asia, Europe, North America, and the Middle East. Our extensive network of shipping partners ensures reliable and timely delivery of your orders.</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>Compliance & Certification</h3>
+                        <p>All our operations are fully compliant with international trade regulations. We hold multiple certifications including ISO 9001, HACCP, Organic Certification, FSSAI License, and Fair Trade Certification, ensuring legal compliance and quality assurance.</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>Customer Commitment</h3>
+                        <p>We are committed to providing exceptional customer service. Our dedicated account managers work closely with each client to understand their specific requirements and provide customized solutions. We maintain a 98% on-time delivery rate and 100% customer satisfaction focus.</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>Innovation & Technology</h3>
+                        <p>We continuously invest in technology and innovation to improve our processes. From advanced cold chain logistics to digital tracking systems, we leverage technology to ensure efficient operations and transparent communication with our clients.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Advantages Section -->
+            <section class="advantages" id="advantages">
+                <div class="section-header">
+                    <p class="eyebrow">Why Choose Us</p>
+                    <h2>6 Key Advantages</h2>
+                </div>
+                <div class="advantages-grid">
+                    <div class="advantage-card" data-animate>
+                        <div class="advantage-icon"><i class="fas fa-globe"></i></div>
+                        <h3>Global Reach</h3>
+                        <p>Export to 50+ countries with reliable shipping partners</p>
+                    </div>
+                    <div class="advantage-card" data-animate>
+                        <div class="advantage-icon"><i class="fas fa-certificate"></i></div>
+                        <h3>Quality Certified</h3>
+                        <p>ISO 9001, HACCP, and organic certifications for all products</p>
+                    </div>
+                    <div class="advantage-card" data-animate>
+                        <div class="advantage-icon"><i class="fas fa-shipping-fast"></i></div>
+                        <h3>Fast Delivery</h3>
+                        <p>Express shipping options with real-time tracking</p>
+                    </div>
+                    <div class="advantage-card" data-animate>
+                        <div class="advantage-icon"><i class="fas fa-dollar-sign"></i></div>
+                        <h3>Competitive Pricing</h3>
+                        <p>Best market rates with bulk order discounts</p>
+                    </div>
+                    <div class="advantage-card" data-animate>
+                        <div class="advantage-icon"><i class="fas fa-headset"></i></div>
+                        <h3>24/7 Support</h3>
+                        <p>Round-the-clock customer service in multiple languages</p>
+                    </div>
+                    <div class="advantage-card" data-animate>
+                        <div class="advantage-icon"><i class="fas fa-shield-alt"></i></div>
+                        <h3>Secure Payment</h3>
+                        <p>Multiple payment options with secure transaction processing</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact/Location/Time Section -->
+            <section class="contact-info">
+                <div class="section-header">
+                    <h2>Get In Touch</h2>
+                </div>
+                <div class="contact-grid">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h3>Location</h3>
+                        <p>123 Trade Center, Mumbai, India<br>Singapore Office: 456 Business Park</p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <h3>Business Hours</h3>
+                        <p>Monday - Friday: 9:00 AM - 6:00 PM<br>Saturday: 10:00 AM - 4:00 PM<br>Sunday: Closed</p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <h3>Contact</h3>
+                        <p>Phone: +91 98765 43210<br>Email: info@globalbridge.com</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Why Choose Us Section -->
+            <section class="why-choose-us">
+                <div class="section-header">
+                    <p class="eyebrow">Excellence</p>
+                    <h2>Why We Are The Best</h2>
+                </div>
+                <div class="why-grid">
+                    <div class="why-item" data-animate>
+                        <div class="why-number">01</div>
+                        <h3>Two Decades of Experience</h3>
+                        <p>20+ years of expertise in international trade and logistics</p>
+                    </div>
+                    <div class="why-item" data-animate>
+                        <div class="why-number">02</div>
+                        <h3>Quality Assurance</h3>
+                        <p>Rigorous quality control at every stage of production</p>
+                    </div>
+                    <div class="why-item" data-animate>
+                        <div class="why-number">03</div>
+                        <h3>Custom Solutions</h3>
+                        <p>Tailored export packages to meet your specific requirements</p>
+                    </div>
+                    <div class="why-item" data-animate>
+                        <div class="why-number">04</div>
+                        <h3>Compliance Expertise</h3>
+                        <p>Full compliance with international trade regulations</p>
+                    </div>
+                </div>
+            </section>
+
+            </section>
+
+            <!-- Products Section -->
+            <section class="page-section" id="products-section" style="display: none;">
+            <section class="products-section" id="products">
+                <div class="section-header">
+                    <p class="eyebrow">Our Products</p>
+                    <h2>Premium Quality Products</h2>
+                    <p class="lede">Browse our wide selection of export-quality products</p>
+                </div>
+                
+                <!-- Category Tabs -->
+                <div class="category-tabs">
+                    <button class="category-tab active" data-category="all">All Products</button>
+                    <button class="category-tab" data-category="fruits">Fresh Fruits</button>
+                    <button class="category-tab" data-category="vegetables">Dehydrated Vegetables</button>
+                    <button class="category-tab" data-category="spices">Indian Spices</button>
+                    <button class="category-tab" data-category="nuts">Nuts & Dry Fruits</button>
+                </div>
+
+                <!-- Products Grid -->
+                <div class="products-grid" id="productsGrid"></div>
+            </section>
+
+            </section>
+
+            <!-- Services Section -->
+            <section class="page-section" id="services-section" style="display: none;">
+                <div class="section-header">
+                    <p class="eyebrow">Our Services</p>
+                    <h2>Export Solutions</h2>
+                    <p class="lede">Comprehensive logistics and export services</p>
+                </div>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-image">
+                            <img src="https://images.unsplash.com/photo-1601581875309-fafbf2b4c398?w=800&h=600&fit=crop" alt="Sea Freight Export">
+                        </div>
+                        <div class="service-content">
+                            <h3><strong>Sea Freight Export</strong></h3>
+                            <p>Our state-of-the-art container ships transport bulk agricultural products across oceans. With FCL and LCL options, we ensure cost-effective shipping for large volumes. Our sea freight services cover major ports worldwide with reliable schedules and real-time tracking.</p>
+                            <ul>
+                                <li>Container shipping (20ft & 40ft)</li>
+                                <li>Bulk cargo handling</li>
+                                <li>Temperature-controlled containers</li>
+                                <li>Port-to-port and door-to-door service</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-image">
+                            <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=800&h=600&fit=crop" alt="Air Freight Export">
+                        </div>
+                        <div class="service-content">
+                            <h3><strong>Air Freight Export</strong></h3>
+                            <p>For time-sensitive shipments, our air freight services provide rapid delivery worldwide. We partner with leading airlines to ensure your fresh produce and perishable goods reach their destination in optimal condition. Express air cargo available for urgent orders.</p>
+                            <ul>
+                                <li>Express air cargo</li>
+                                <li>Perishable goods handling</li>
+                                <li>Same-day and next-day options</li>
+                                <li>Global airport network coverage</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-image">
+                            <img src="https://images.unsplash.com/photo-1601581875309-fafbf2b4c398?w=800&h=600&fit=crop" alt="Road Transport Export">
+                        </div>
+                        <div class="service-content">
+                            <h3><strong>Road Transport Export</strong></h3>
+                            <p>Efficient road transportation connects our warehouses to ports and airports. Our fleet of refrigerated trucks ensures fresh products maintain quality during transit. We handle cross-border documentation and customs clearance for seamless land-based exports.</p>
+                            <ul>
+                                <li>Refrigerated truck fleet</li>
+                                <li>Cross-border logistics</li>
+                                <li>Regional distribution</li>
+                                <li>Real-time GPS tracking</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Company Information at Bottom -->
+                <section class="company-info-section">
+                    <h2>About GlobalBridge - Your Trusted Export Partner</h2>
+                    <p>
+                        GlobalBridge is a leading international trade company specializing in the export of premium agricultural products. 
+                        Founded in 2003, we have established ourselves as a trusted name in global food trading with over two decades 
+                        of experience connecting quality producers with international markets.
+                    </p>
+                    <p>
+                        Our company operates with a mission to bridge the gap between quality producers and global markets by providing 
+                        reliable, efficient, and compliant export solutions. We are committed to maintaining the highest standards of 
+                        quality, integrity, and customer service while fostering sustainable trade practices.
+                    </p>
+                    <div class="info-grid">
+                        <div class="info-card">
+                            <h3>Our Expertise</h3>
+                            <p>With 20+ years of experience in food trading, we have developed deep expertise across multiple product categories including fresh fruits, dehydrated vegetables, authentic Indian spices, and premium nuts.</p>
+                        </div>
+                        <div class="info-card">
+                            <h3>Quality Assurance</h3>
+                            <p>Every product undergoes rigorous quality control checks. We maintain ISO 9001:2015 certification and follow HACCP guidelines to ensure food safety.</p>
+                        </div>
+                        <div class="info-card">
+                            <h3>Global Reach</h3>
+                            <p>We export to over 50 countries worldwide, with established partnerships in Asia, Europe, North America, and the Middle East.</p>
+                        </div>
+                    </div>
+                </section>
+            </section>
+
+            <!-- About Us Section -->
+            <section class="page-section" id="about-section" style="display: none;">
+                <div class="section-header">
+                    <h1>Welcome to Global Trade</h1>
+                    <p class="lede">Your trusted partner in global trade for over 20 years</p>
+                </div>
+                
+                <!-- Welcome Section with Photo -->
+                <div class="about-hero">
+                    <div class="about-hero-image">
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&h=600&fit=crop" alt="Global Trade">
+                    </div>
+                    <div class="about-hero-content">
+                        <h2>Who We Are</h2>
+                        <p class="lede">
+                            GlobalBridge is a leading international trade company specializing in the export of premium agricultural products. 
+                            Founded in 2003, we have built a reputation for excellence, reliability, and innovation in global food trading. 
+                            Our team of experienced professionals works tirelessly to connect quality producers with international markets.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- What We Do -->
+                <div class="strip">
+                    <div class="strip-inner">
+                        <div class="about-content-grid">
+                            <div>
+                                <h2>What We Do</h2>
+                                <p class="lede">
+                                    We specialize in exporting premium quality agricultural products including fresh fruits, dehydrated vegetables, 
+                                    authentic Indian spices, and nuts to markets worldwide. Our comprehensive services cover everything from 
+                                    sourcing and quality control to logistics, customs clearance, and final delivery.
+                                </p>
+                                <p class="lede">
+                                    With our extensive network of suppliers, state-of-the-art processing facilities, and compliance expertise, 
+                                    we ensure that every shipment meets the highest standards of quality and regulatory requirements.
+                                </p>
+                            </div>
+                            <div class="about-image">
+                                <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=600&h=400&fit=crop" alt="Food Trading">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Our Mission -->
+                <div class="about-section">
+                    <div class="section-header">
+                        <h2>Our Mission</h2>
+                    </div>
+                    <div class="about-mission">
+                        <div class="about-image">
+                            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=400&fit=crop" alt="Our Mission">
+                        </div>
+                        <div>
+                            <p class="lede">
+                                To bridge the gap between quality producers and global markets by providing reliable, efficient, 
+                                and compliant export solutions. We are committed to maintaining the highest standards of quality, 
+                                integrity, and customer service while fostering sustainable trade practices.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Our Vision -->
+                <div class="about-section">
+                    <div class="section-header">
+                        <h2>Our Vision</h2>
+                    </div>
+                    <div class="about-vision">
+                        <div>
+                            <p class="lede">
+                                To become the world's most trusted and innovative export partner, recognized for excellence in 
+                                quality, service, and sustainability. We envision a future where global trade is seamless, 
+                                transparent, and beneficial for all stakeholders.
+                            </p>
+                        </div>
+                        <div class="about-image">
+                            <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=600&h=400&fit=crop" alt="Our Vision">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Our Values -->
+                <div class="about-section">
+                    <div class="section-header">
+                        <h2>Our Values</h2>
+                    </div>
+                    <div class="values-grid">
+                        <div class="value-card">
+                            <div class="value-icon"><i class="fas fa-award"></i></div>
+                            <h3>Best Quality Service</h3>
+                            <p>We never compromise on quality. Every product undergoes rigorous quality checks to ensure it meets international standards.</p>
+                        </div>
+                        <div class="value-card">
+                            <div class="value-icon"><i class="fas fa-shield-check"></i></div>
+                            <h3>Trusted & Legally Approved</h3>
+                            <p>All our operations are fully compliant with international trade regulations and certified by recognized authorities.</p>
+                        </div>
+                        <div class="value-card">
+                            <div class="value-icon"><i class="fas fa-certificate"></i></div>
+                            <h3>Certified Services</h3>
+                            <p>ISO 9001, HACCP, Organic, and Fair Trade certifications ensure our commitment to excellence.</p>
+                        </div>
+                        <div class="value-card">
+                            <div class="value-icon"><i class="fas fa-handshake"></i></div>
+                            <h3>Commitment</h3>
+                            <p>We stand by our promises and deliver on time, every time. Your success is our commitment.</p>
+                        </div>
+                        <div class="value-card">
+                            <div class="value-icon"><i class="fas fa-clock"></i></div>
+                            <h3>Time Adherence</h3>
+                            <p>Punctuality is paramount. We maintain 98% on-time delivery rate through efficient logistics management.</p>
+                        </div>
+                        <div class="value-card">
+                            <div class="value-icon"><i class="fas fa-chart-line"></i></div>
+                            <h3>Vast Experience</h3>
+                            <p>20+ years of experience in food trading with expertise across multiple product categories and markets.</p>
+                        </div>
+                        <div class="value-card">
+                            <div class="value-icon"><i class="fas fa-lightbulb"></i></div>
+                            <h3>Innovation</h3>
+                            <p>We continuously innovate our processes, adopt new technologies, and improve our services to stay ahead.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Statistics -->
+                <div class="stats">
+                    <div class="stat-grid">
+                        <div class="stat">
+                            <p class="stat-value">20+</p>
+                            <p class="stat-label">Years of Experience</p>
+                        </div>
+                        <div class="stat">
+                            <p class="stat-value">50+</p>
+                            <p class="stat-label">Countries Served</p>
+                        </div>
+                        <div class="stat">
+                            <p class="stat-value">1000+</p>
+                            <p class="stat-label">Happy Clients</p>
+                        </div>
+                        <div class="stat">
+                            <p class="stat-value">5000+</p>
+                            <p class="stat-label">Successful Shipments</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Company Photo Gallery -->
+                <div class="about-section">
+                    <div class="section-header">
+                        <h2>Our Operations</h2>
+                    </div>
+                    <div class="gallery-grid">
+                        <div class="gallery-item">
+                            <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=600&h=400&fit=crop" alt="Warehouse">
+                            <p>Modern Warehousing Facilities</p>
+                        </div>
+                        <div class="gallery-item">
+                            <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=600&h=400&fit=crop" alt="Quality Control">
+                            <p>Quality Control Laboratory</p>
+                        </div>
+                        <div class="gallery-item">
+                            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&h=400&fit=crop" alt="Shipping">
+                            <p>International Shipping Operations</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Certificates Section -->
+            <section class="page-section" id="certificates-section" style="display: none;">
+            <section class="certificates-section" id="certificates">
+                <div class="section-header">
+                    <p class="eyebrow">Certifications</p>
+                    <h2>Our Certifications</h2>
+                    <p class="lede">Quality assurance and compliance certifications</p>
+                </div>
+                <div class="certificates-grid">
+                    <div class="certificate-card">
+                        <div class="certificate-image">
+                            <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=400&h=300&fit=crop" alt="ISO 9001 Certificate">
+                        </div>
+                        <div class="certificate-icon"><i class="fas fa-certificate"></i></div>
+                        <h3>ISO 9001:2015</h3>
+                        <p>Quality Management System</p>
+                        <p class="cert-date">Issued: January 2020 | Valid Until: January 2026</p>
+                        <p class="cert-org">Certified by: International Standards Organization</p>
+                    </div>
+                    <div class="certificate-card">
+                        <div class="certificate-image">
+                            <img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?w=400&h=300&fit=crop" alt="Organic Certificate">
+                        </div>
+                        <div class="certificate-icon"><i class="fas fa-leaf"></i></div>
+                        <h3>Organic Certification</h3>
+                        <p>USDA Organic & EU Organic Standards</p>
+                        <p class="cert-date">Issued: March 2021 | Valid Until: March 2025</p>
+                        <p class="cert-org">Certified by: Organic Certification Authority</p>
+                    </div>
+                    <div class="certificate-card">
+                        <div class="certificate-image">
+                            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=300&fit=crop" alt="HACCP Certificate">
+                        </div>
+                        <div class="certificate-icon"><i class="fas fa-shield-alt"></i></div>
+                        <h3>HACCP Certification</h3>
+                        <p>Hazard Analysis Critical Control Points</p>
+                        <p class="cert-date">Issued: June 2019 | Valid Until: June 2025</p>
+                        <p class="cert-org">Certified by: Food Safety Authority</p>
+                    </div>
+                    <div class="certificate-card">
+                        <div class="certificate-image">
+                            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&h=300&fit=crop" alt="FSSAI License">
+                        </div>
+                        <div class="certificate-icon"><i class="fas fa-globe-americas"></i></div>
+                        <h3>FSSAI License</h3>
+                        <p>Food Safety and Standards Authority of India</p>
+                        <p class="cert-date">Issued: April 2022 | Valid Until: April 2027</p>
+                        <p class="cert-org">Licensed by: FSSAI Regulatory Body</p>
+                    </div>
+                    <div class="certificate-card">
+                        <div class="certificate-image">
+                            <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=400&h=300&fit=crop" alt="Fair Trade Certificate">
+                        </div>
+                        <div class="certificate-icon"><i class="fas fa-handshake"></i></div>
+                        <h3>Fair Trade Certified</h3>
+                        <p>Fair Trade International Certification</p>
+                        <p class="cert-date">Issued: September 2020 | Valid Until: September 2026</p>
+                        <p class="cert-org">Certified by: Fair Trade Organization</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Company Information at Bottom -->
+            <section class="company-info-section">
+                <h2>About GlobalBridge - Your Trusted Export Partner</h2>
+                <p>
+                    GlobalBridge is a leading international trade company specializing in the export of premium agricultural products. 
+                    Founded in 2003, we have established ourselves as a trusted name in global food trading with over two decades 
+                    of experience connecting quality producers with international markets.
+                </p>
+                <p>
+                    Our company operates with a mission to bridge the gap between quality producers and global markets by providing 
+                    reliable, efficient, and compliant export solutions. We are committed to maintaining the highest standards of 
+                    quality, integrity, and customer service while fostering sustainable trade practices.
+                </p>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h3>Our Expertise</h3>
+                        <p>With 20+ years of experience in food trading, we have developed deep expertise across multiple product categories including fresh fruits, dehydrated vegetables, authentic Indian spices, and premium nuts.</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>Quality Assurance</h3>
+                        <p>Every product undergoes rigorous quality control checks. We maintain ISO 9001:2015 certification and follow HACCP guidelines to ensure food safety.</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>Global Reach</h3>
+                        <p>We export to over 50 countries worldwide, with established partnerships in Asia, Europe, North America, and the Middle East.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Company Information at Bottom -->
+            <section class="company-info-section">
+                <h2>About GlobalBridge - Your Trusted Export Partner</h2>
+                <p>
+                    GlobalBridge is a leading international trade company specializing in the export of premium agricultural products. 
+                    Founded in 2003, we have established ourselves as a trusted name in global food trading with over two decades 
+                    of experience connecting quality producers with international markets.
+                </p>
+                <p>
+                    Our company operates with a mission to bridge the gap between quality producers and global markets by providing 
+                    reliable, efficient, and compliant export solutions. We are committed to maintaining the highest standards of 
+                    quality, integrity, and customer service while fostering sustainable trade practices.
+                </p>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h3>Our Expertise</h3>
+                        <p>With 20+ years of experience in food trading, we have developed deep expertise across multiple product categories including fresh fruits, dehydrated vegetables, authentic Indian spices, and premium nuts.</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>Quality Assurance</h3>
+                        <p>Every product undergoes rigorous quality control checks. We maintain ISO 9001:2015 certification and follow HACCP guidelines to ensure food safety.</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>Global Reach</h3>
+                        <p>We export to over 50 countries worldwide, with established partnerships in Asia, Europe, North America, and the Middle East.</p>
+                    </div>
+                </div>
+            </section>
+            </section>
+
+            <!-- Feedback Section (only on home) -->
+            <section class="feedback-section" id="feedback-section">
+                <div class="section-header">
+                    <h2>Share Your Feedback</h2>
+                    <p class="lede">We value your opinion and continuously improve based on your feedback</p>
+                </div>
+                <form class="feedback-form" id="feedbackForm">
+                    <div class="form-row">
+                        <label>Email<input type="email" name="email" required></label>
+                        <label>Company Name<input type="text" name="company" required></label>
+                    </div>
+                    <label>Your Feedback<textarea name="feedback" rows="5" placeholder="Tell us about your experience..." required></textarea></label>
+                    <button type="submit" class="btn btn-lg">Submit Feedback</button>
+                </form>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="footer-top">
+                <div>
+                    <div class="brand">
+                        <div class="logo">GB</div>
+                        <div class="brand-text">
+                            <span class="name">GlobalBridge</span>
+                            <span class="tagline">Import & Export Partners</span>
+                        </div>
+                    </div>
+                    <p class="footer-copy">Moving cargo reliably with compliance-first execution and transparent communication.</p>
+                </div>
+                <div class="footer-links">
+                    <div>
+                        <p class="footer-label">Quick Links</p>
+                        <a href="javascript:void(0)" onclick="showSection('home')">Home</a>
+                        <a href="javascript:void(0)" onclick="showSection('products')">Products</a>
+                        <a href="javascript:void(0)" onclick="showSection('services')">Services</a>
+                        <a href="javascript:void(0)" onclick="showSection('about')">About Us</a>
+                        <a href="javascript:void(0)" onclick="showSection('certificates')">Certificates</a>
+                    </div>
+                    <div>
+                        <p class="footer-label">Support</p>
+                        <a href="mailto:info@globalbridge.com">info@globalbridge.com</a>
+                        <a href="tel:+919876543210">+91 98765 43210</a>
+                        <a href="javascript:void(0)" onclick="showSection('certificates')">Certificates</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2025 GlobalBridge Logistics. All rights reserved.</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Shopping Cart Modal -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content cart-modal">
+            <span class="close-modal">&times;</span>
+            <h2>Shopping Cart</h2>
+            <div id="cartItems"></div>
+            <div class="cart-total">
+                <p>Total: ₹<span id="cartTotal">0</span></p>
+                <button id="checkoutBtn" class="btn btn-lg">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content product-modal">
+            <span class="close-modal">&times;</span>
+            <div id="productDetail"></div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // ========== AUTHENTICATION SYSTEM ==========
+        let loginModal, registerModal, app, loginForm, registerForm, showRegisterBtn, showLoginBtn, logoutBtn;
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loginModal = document.getElementById('loginModal');
+            registerModal = document.getElementById('registerModal');
+            app = document.getElementById('app');
+            loginForm = document.getElementById('loginForm');
+            registerForm = document.getElementById('registerForm');
+            showRegisterBtn = document.getElementById('showRegister');
+            showLoginBtn = document.getElementById('showLogin');
+            logoutBtn = document.getElementById('logoutBtn');
+            
+            const currentUser = localStorage.getItem('currentUser');
+            if (currentUser) {
+                showApp();
+            } else {
+                showLogin();
+            }
+            
+            initializeAuth();
+            
+            if (!showRegisterBtn || !showLoginBtn) {
+                setTimeout(() => {
+                    showRegisterBtn = document.getElementById('showRegister');
+                    showLoginBtn = document.getElementById('showLogin');
+                    if (showRegisterBtn || showLoginBtn) {
+                        initializeAuth();
+                    }
+                }, 500);
+            }
+        });
+
+        function showLogin() {
+            if (app) app.style.display = 'none';
+            if (registerModal) registerModal.style.display = 'none';
+            if (loginModal) {
+                loginModal.style.display = 'flex';
+                loginModal.style.setProperty('display', 'flex', 'important');
+            }
+        }
+
+        function showRegister() {
+            if (app) app.style.display = 'none';
+            if (loginModal) loginModal.style.display = 'none';
+            if (registerModal) {
+                registerModal.style.display = 'flex';
+                registerModal.style.setProperty('display', 'flex', 'important');
+            }
+        }
+
+        function showApp() {
+            if (app) app.style.display = 'block';
+            if (loginModal) loginModal.style.display = 'none';
+            if (registerModal) registerModal.style.display = 'none';
+            updateCartCount();
+        }
+
+        function initializeAuth() {
+            if (registerForm) {
+                registerForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const formData = new FormData(registerForm);
+                    const userData = {
+                        name: formData.get('name'),
+                        email: formData.get('email'),
+                        company: formData.get('company'),
+                        password: formData.get('password'),
+                        confirmPassword: formData.get('confirmPassword')
+                    };
+
+                    if (userData.password !== userData.confirmPassword) {
+                        showToast('Passwords do not match!');
+                        return;
+                    }
+
+                    const users = JSON.parse(localStorage.getItem('users') || '[]');
+                    if (users.find(u => u.email === userData.email)) {
+                        showToast('Email already registered!');
+                        return;
+                    }
+
+                    const newUser = {
+                        name: userData.name,
+                        email: userData.email,
+                        company: userData.company,
+                        password: userData.password
+                    };
+
+                    users.push(newUser);
+                    localStorage.setItem('users', JSON.stringify(users));
+                    localStorage.setItem('currentUser', JSON.stringify(newUser));
+                    showToast('Registration successful!');
+                    showApp();
+                });
+            }
+
+            if (loginForm) {
+                loginForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const formData = new FormData(loginForm);
+                    const email = formData.get('email');
+                    const password = formData.get('password');
+
+                    const users = JSON.parse(localStorage.getItem('users') || '[]');
+                    const user = users.find(u => u.email === email && u.password === password);
+
+                    if (user) {
+                        localStorage.setItem('currentUser', JSON.stringify(user));
+                        showToast('Login successful!');
+                        showApp();
+                    } else {
+                        showToast('Invalid email or password!');
+                    }
+                });
+            }
+
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    localStorage.removeItem('currentUser');
+                    showToast('Logged out successfully!');
+                    setTimeout(() => {
+                        window.location.reload();
+                    }, 500);
+                });
+            }
+
+            function attachModalSwitchers() {
+                if (showRegisterBtn) {
+                    showRegisterBtn.onclick = function(e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        showRegister();
+                        return false;
+                    };
+                    showRegisterBtn.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        showRegister();
+                        return false;
+                    });
+                }
+
+                if (showLoginBtn) {
+                    showLoginBtn.onclick = function(e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        showLogin();
+                        return false;
+                    };
+                    showLoginBtn.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        showLogin();
+                        return false;
+                    });
+                }
+            }
+            
+            attachModalSwitchers();
+            
+            document.addEventListener('click', function(e) {
+                if (e.target && (e.target.id === 'showRegister' || e.target.id === 'showLogin')) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    e.stopImmediatePropagation();
+                    if (e.target.id === 'showRegister') {
+                        showRegister();
+                    } else if (e.target.id === 'showLogin') {
+                        showLogin();
+                    }
+                    return false;
+                }
+            }, true);
+
+            document.querySelectorAll('.close-modal').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    if (loginModal) loginModal.style.display = 'none';
+                    if (registerModal) registerModal.style.display = 'none';
+                    const cartModal = document.getElementById('cartModal');
+                    const productModal = document.getElementById('productModal');
+                    if (cartModal) cartModal.style.display = 'none';
+                    if (productModal) productModal.style.display = 'none';
+                });
+            });
+
+            window.addEventListener('click', (e) => {
+                if (e.target.id === 'showRegister' || e.target.id === 'showLogin' || e.target.closest('#showRegister') || e.target.closest('#showLogin')) {
+                    return;
+                }
+                if (e.target.closest('.modal-content')) {
+                    return;
+                }
+                if (loginModal && e.target === loginModal) loginModal.style.display = 'none';
+                if (registerModal && e.target === registerModal) registerModal.style.display = 'none';
+                const cartModal = document.getElementById('cartModal');
+                const productModal = document.getElementById('productModal');
+                if (cartModal && e.target === cartModal) cartModal.style.display = 'none';
+                if (productModal && e.target === productModal) productModal.style.display = 'none';
+            });
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            if (toast) {
+                toast.textContent = message;
+                toast.classList.add('visible');
+                setTimeout(() => toast.classList.remove('visible'), 3000);
+            } else {
+                alert(message);
+            }
+        }
+
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            const cartCountElements = document.querySelectorAll('#cartCount');
+            cartCountElements.forEach(el => {
+                if (el) el.textContent = cart.length;
+            });
+        }
+
+        // ========== CART FUNCTIONALITY ==========
+        const cartModal = document.getElementById('cartModal');
+        const cartLink = document.getElementById('cartLink');
+        const cartItems = document.getElementById('cartItems');
+        const cartTotal = document.getElementById('cartTotal');
+        const checkoutBtn = document.getElementById('checkoutBtn');
+
+        if (cartLink) {
+            cartLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                renderCart();
+                if (cartModal) cartModal.style.display = 'flex';
+            });
+        }
+
+        function renderCart() {
+            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            
+            if (!cartItems) return;
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p class="empty-cart">Your cart is empty</p>';
+                if (cartTotal) cartTotal.textContent = '0';
+                if (checkoutBtn) checkoutBtn.disabled = true;
+                return;
+            }
+            
+            if (checkoutBtn) checkoutBtn.disabled = false;
+            
+            let total = 0;
+            cartItems.innerHTML = cart.map(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                return `
+                    <div class="cart-item">
+                        <div class="cart-item-image">
+                            <img src="${item.image || 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=100&h=100&fit=crop'}" alt="${item.name}" style="width: 60px; height: 60px; object-fit: cover; border-radius: 8px;">
+                        </div>
+                        <div class="cart-item-info">
+                            <h4>${item.name}</h4>
+                            <p>₹${item.price.toLocaleString('en-IN')} each</p>
+                        </div>
+                        <div class="cart-item-controls">
+                            <button class="qty-btn" data-action="decrease" data-id="${item.id}">-</button>
+                            <span class="qty">${item.quantity}</span>
+                            <button class="qty-btn" data-action="increase" data-id="${item.id}">+</button>
+                        </div>
+                        <div class="cart-item-total">₹${itemTotal.toLocaleString('en-IN')}</div>
+                        <button class="remove-item" data-id="${item.id}"><i class="fas fa-trash"></i></button>
+                    </div>
+                `;
+            }).join('');
+            
+            if (cartTotal) cartTotal.textContent = total.toLocaleString('en-IN');
+            
+            document.querySelectorAll('.qty-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const action = btn.dataset.action;
+                    const id = parseInt(btn.dataset.id);
+                    updateQuantity(id, action);
+                });
+            });
+            
+            document.querySelectorAll('.remove-item').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const id = parseInt(btn.dataset.id);
+                    removeFromCart(id);
+                });
+            });
+        }
+
+        function updateQuantity(productId, action) {
+            let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            const item = cart.find(i => i.id === productId);
+            
+            if (!item) return;
+            
+            if (action === 'increase') {
+                item.quantity += 1;
+            } else if (action === 'decrease') {
+                item.quantity -= 1;
+                if (item.quantity <= 0) {
+                    cart = cart.filter(i => i.id !== productId);
+                }
+            }
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            renderCart();
+            updateCartCount();
+        }
+
+        function removeFromCart(productId) {
+            let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            cart = cart.filter(i => i.id !== productId);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            renderCart();
+            updateCartCount();
+            showToast('Item removed from cart');
+        }
+
+        if (checkoutBtn) {
+            checkoutBtn.addEventListener('click', () => {
+                const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+                if (cart.length === 0) {
+                    showToast('Your cart is empty!');
+                    return;
+                }
+                showToast('Checkout functionality - Redirect to payment page');
+            });
+        }
+
+        // ========== BANNER SLIDER ==========
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.banner-slide');
+        const dots = document.querySelectorAll('.dot');
+        const totalSlides = slides.length;
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.remove('active');
+                if (i === index) {
+                    slide.classList.add('active');
+                }
+            });
+            
+            dots.forEach((dot, i) => {
+                dot.classList.remove('active');
+                if (i === index) {
+                    dot.classList.add('active');
+                }
+            });
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            showSlide(currentSlide);
+        }
+
+        if (slides.length > 0) {
+            setInterval(nextSlide, 5000);
+            
+            dots.forEach((dot, index) => {
+                dot.addEventListener('click', () => {
+                    currentSlide = index;
+                    showSlide(currentSlide);
+                });
+            });
+        }
+
+        // ========== SCROLL ANIMATIONS ==========
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('[data-animate]').forEach(el => {
+            observer.observe(el);
+        });
+
+        // ========== NAVIGATION & SECTION SWITCHING ==========
+        const navToggle = document.querySelector(".nav-toggle");
+        const nav = document.querySelector(".nav");
+
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.style.display = 'none';
+            });
+            
+            // Show selected section
+            const targetSection = document.getElementById(sectionName + '-section');
+            if (targetSection) {
+                targetSection.style.display = 'block';
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+            
+            // Update active nav link
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            const activeLink = document.querySelector(`.nav-link[data-section="${sectionName}"]`);
+            if (activeLink) {
+                activeLink.classList.add('active');
+            }
+            
+            // Close mobile nav
+            if (nav) nav.classList.remove("open");
+        }
+
+        if (navToggle && nav) {
+            navToggle.addEventListener("click", () => {
+                nav.classList.toggle("open");
+            });
+        }
+
+        // Handle navigation clicks
+        document.querySelectorAll('.nav-link').forEach((link) => {
+            link.addEventListener("click", (e) => {
+                e.preventDefault();
+                const section = link.getAttribute('data-section');
+                if (section) {
+                    showSection(section);
+                }
+            });
+        });
+
+        // Make showSection available globally for onclick handlers
+        window.showSection = showSection;
+
+        // Initialize - show home section by default
+        document.addEventListener('DOMContentLoaded', () => {
+            showSection('home');
+        });
+
+        // ========== FEEDBACK FORM ==========
+        const feedbackForm = document.getElementById("feedbackForm");
+
+        if (feedbackForm) {
+            feedbackForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const formData = new FormData(feedbackForm);
+                const feedback = {
+                    email: formData.get('email'),
+                    company: formData.get('company'),
+                    feedback: formData.get('feedback'),
+                    date: new Date().toLocaleDateString()
+                };
+                
+                const feedbacks = JSON.parse(localStorage.getItem('feedbacks') || '[]');
+                feedbacks.push(feedback);
+                localStorage.setItem('feedbacks', JSON.stringify(feedbacks));
+                
+                showToast('Thank you for your feedback!');
+                feedbackForm.reset();
+            });
+        }
+
+        // ========== PRODUCTS FUNCTIONALITY ==========
+        const products = [
+            // Fruits (10 items)
+            { id: 1, name: 'Fresh Mangoes', category: 'fruits', price: 2100, image: 'https://images.unsplash.com/photo-1605027990121-cbae87354924?w=400&h=300&fit=crop', description: 'Premium Alphonso mangoes, sweet and juicy, perfect for export. Grade A quality, hand-picked from certified farms.', stock: 500 },
+            { id: 2, name: 'Fresh Bananas', category: 'fruits', price: 1050, image: 'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=400&h=300&fit=crop', description: 'Organic bananas, Grade A quality, ready for export. Rich in potassium and naturally sweet.', stock: 800 },
+            { id: 3, name: 'Fresh Apples', category: 'fruits', price: 1550, image: 'https://images.unsplash.com/photo-1619546813926-a78fa6372cd2?w=400&h=300&fit=crop', description: 'Crisp red apples, premium quality, long shelf life. Perfect for international markets.', stock: 600 },
+            { id: 4, name: 'Fresh Grapes', category: 'fruits', price: 1850, image: 'https://images.unsplash.com/photo-1537640538966-79f369143a8f?w=400&h=300&fit=crop', description: 'Seedless grapes, sweet and fresh, export quality. Cold chain maintained throughout transport.', stock: 400 },
+            { id: 5, name: 'Fresh Pomegranates', category: 'fruits', price: 2400, image: 'https://images.unsplash.com/photo-1605027990121-cbae87354924?w=400&h=300&fit=crop', description: 'Ruby red pomegranates, rich in antioxidants. Premium quality, hand-selected.', stock: 350 },
+            { id: 6, name: 'Fresh Oranges', category: 'fruits', price: 1200, image: 'https://images.unsplash.com/photo-1611080626919-7cf5e9b3a5c1?w=400&h=300&fit=crop', description: 'Sweet and juicy oranges, rich in Vitamin C. Premium quality for export markets.', stock: 700 },
+            { id: 7, name: 'Fresh Strawberries', category: 'fruits', price: 3200, image: 'https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=400&h=300&fit=crop', description: 'Fresh strawberries, sweet and aromatic. Carefully packed to maintain freshness.', stock: 300 },
+            { id: 8, name: 'Fresh Watermelons', category: 'fruits', price: 800, image: 'https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=400&h=300&fit=crop', description: 'Sweet and refreshing watermelons. Premium quality, perfect for summer export.', stock: 900 },
+            { id: 9, name: 'Fresh Papayas', category: 'fruits', price: 950, image: 'https://images.unsplash.com/photo-1611080626919-7cf5e9b3a5c1?w=400&h=300&fit=crop', description: 'Ripe and sweet papayas, rich in nutrients. Export quality, carefully selected.', stock: 550 },
+            { id: 10, name: 'Fresh Guavas', category: 'fruits', price: 1100, image: 'https://images.unsplash.com/photo-1605027990121-cbae87354924?w=400&h=300&fit=crop', description: 'Fresh guavas, sweet and aromatic. Premium quality, perfect for export.', stock: 450 },
+            
+            // Vegetables (Dehydrated) - 10 items
+            { id: 11, name: 'Dehydrated Onions', category: 'vegetables', price: 1350, image: 'https://images.unsplash.com/photo-1518977822534-7049a61ee0c2?w=400&h=300&fit=crop', description: 'Premium dehydrated onions, 2-year shelf life, no preservatives. Perfect for cooking and food processing.', stock: 1000 },
+            { id: 12, name: 'Dehydrated Tomatoes', category: 'vegetables', price: 1700, image: 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=400&h=300&fit=crop', description: 'Sun-dried tomatoes, rich flavor, perfect for cooking. Retains natural taste and nutrients.', stock: 750 },
+            { id: 13, name: 'Dehydrated Carrots', category: 'vegetables', price: 1400, image: 'https://images.unsplash.com/photo-1445282768818-728615cc910a?w=400&h=300&fit=crop', description: 'Crispy dehydrated carrots, retains nutrients and flavor. Long shelf life, no additives.', stock: 900 },
+            { id: 14, name: 'Dehydrated Bell Peppers', category: 'vegetables', price: 1800, image: 'https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?w=400&h=300&fit=crop', description: 'Mixed color bell peppers, dehydrated to perfection. Rich in flavor and nutrients.', stock: 600 },
+            { id: 15, name: 'Dehydrated Potatoes', category: 'vegetables', price: 1250, image: 'https://images.unsplash.com/photo-1518977822534-7049a61ee0c2?w=400&h=300&fit=crop', description: 'Premium dehydrated potatoes, ideal for instant foods. Quick rehydration, excellent quality.', stock: 850 },
+            { id: 16, name: 'Dehydrated Green Beans', category: 'vegetables', price: 1600, image: 'https://images.unsplash.com/photo-1445282768818-728615cc910a?w=400&h=300&fit=crop', description: 'Crispy dehydrated green beans, retains color and nutrients. Perfect for soups and stews.', stock: 700 },
+            { id: 17, name: 'Dehydrated Cabbage', category: 'vegetables', price: 1100, image: 'https://images.unsplash.com/photo-1518977822534-7049a61ee0c2?w=400&h=300&fit=crop', description: 'Premium dehydrated cabbage, long shelf life. Ideal for food processing industries.', stock: 950 },
+            { id: 18, name: 'Dehydrated Spinach', category: 'vegetables', price: 1950, image: 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=400&h=300&fit=crop', description: 'Nutrient-rich dehydrated spinach. Retains iron and vitamins, perfect for health foods.', stock: 650 },
+            { id: 19, name: 'Dehydrated Mushrooms', category: 'vegetables', price: 2200, image: 'https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?w=400&h=300&fit=crop', description: 'Premium dehydrated mushrooms, rich umami flavor. Perfect for gourmet cooking.', stock: 500 },
+            { id: 20, name: 'Dehydrated Corn', category: 'vegetables', price: 1300, image: 'https://images.unsplash.com/photo-1445282768818-728615cc910a?w=400&h=300&fit=crop', description: 'Sweet dehydrated corn kernels. Long shelf life, perfect for snacks and cooking.', stock: 800 },
+            
+            // Spices (10 items)
+            { id: 21, name: 'Turmeric Powder', category: 'spices', price: 2800, image: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=400&h=300&fit=crop', description: 'Pure organic turmeric powder, authentic Indian quality. Rich in curcumin, anti-inflammatory properties.', stock: 500 },
+            { id: 22, name: 'Red Chili Powder', category: 'spices', price: 2400, image: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=400&h=300&fit=crop', description: 'Hot red chili powder, premium quality, export grade. Perfect heat level for international markets.', stock: 450 },
+            { id: 23, name: 'Cumin Seeds', category: 'spices', price: 2950, image: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=400&h=300&fit=crop', description: 'Whole cumin seeds, aromatic and flavorful. Authentic Indian origin, premium quality.', stock: 600 },
+            { id: 24, name: 'Coriander Powder', category: 'spices', price: 2550, image: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=400&h=300&fit=crop', description: 'Freshly ground coriander powder, rich aroma. Essential spice for Indian and international cuisines.', stock: 550 },
+            { id: 25, name: 'Garam Masala', category: 'spices', price: 3250, image: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=400&h=300&fit=crop', description: 'Traditional Indian spice blend, authentic recipe. Perfect balance of flavors and aromas.', stock: 400 },
+            { id: 26, name: 'Cardamom Pods', category: 'spices', price: 3800, image: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=400&h=300&fit=crop', description: 'Premium green cardamom pods, whole and aromatic. Known as the queen of spices.', stock: 350 },
+            { id: 27, name: 'Black Pepper', category: 'spices', price: 3100, image: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=400&h=300&fit=crop', description: 'Whole black peppercorns, bold and spicy. Premium quality, known as the king of spices.', stock: 480 },
+            { id: 28, name: 'Fenugreek Seeds', category: 'spices', price: 2200, image: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=400&h=300&fit=crop', description: 'Whole fenugreek seeds, slightly bitter and nutty. Used in traditional Indian cooking.', stock: 520 },
+            { id: 29, name: 'Mustard Seeds', category: 'spices', price: 1950, image: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=400&h=300&fit=crop', description: 'Yellow mustard seeds, pungent and flavorful. Essential for pickling and tempering.', stock: 580 },
+            { id: 30, name: 'Fennel Seeds', category: 'spices', price: 2100, image: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=400&h=300&fit=crop', description: 'Sweet fennel seeds, aromatic and licorice-like flavor. Used in both sweet and savory dishes.', stock: 540 },
+            
+            // Nuts (10 items)
+            { id: 31, name: 'Almonds', category: 'nuts', price: 3600, image: 'https://images.unsplash.com/photo-1628088062854-d1870b4376d3?w=400&h=300&fit=crop', description: 'Premium California almonds, shelled and ready to eat. Rich in protein and healthy fats.', stock: 600 },
+            { id: 32, name: 'Cashews', category: 'nuts', price: 4100, image: 'https://images.unsplash.com/photo-1628088062854-d1870b4376d3?w=400&h=300&fit=crop', description: 'Whole cashews, Grade A quality, export standard. Creamy texture, premium quality.', stock: 550 },
+            { id: 33, name: 'Walnuts', category: 'nuts', price: 3400, image: 'https://images.unsplash.com/photo-1628088062854-d1870b4376d3?w=400&h=300&fit=crop', description: 'Premium walnuts, shelled, rich in omega-3. Brain health benefits, premium quality.', stock: 500 },
+            { id: 34, name: 'Pistachios', category: 'nuts', price: 4400, image: 'https://images.unsplash.com/photo-1628088062854-d1870b4376d3?w=400&h=300&fit=crop', description: 'Premium pistachios, naturally opened, premium quality. Rich flavor, perfect for snacking.', stock: 450 },
+            { id: 35, name: 'Raisins', category: 'nuts', price: 1600, image: 'https://images.unsplash.com/photo-1628088062854-d1870b4376d3?w=400&h=300&fit=crop', description: 'Sun-dried raisins, sweet and plump, no additives. Natural sweetness, premium quality.', stock: 700 },
+            { id: 36, name: 'Dates', category: 'nuts', price: 2100, image: 'https://images.unsplash.com/photo-1628088062854-d1870b4376d3?w=400&h=300&fit=crop', description: 'Premium Medjool dates, naturally sweet, high quality. Rich in fiber and natural sugars.', stock: 600 },
+            { id: 37, name: 'Hazelnuts', category: 'nuts', price: 3800, image: 'https://images.unsplash.com/photo-1628088062854-d1870b4376d3?w=400&h=300&fit=crop', description: 'Premium hazelnuts, shelled and roasted. Rich, nutty flavor, perfect for confectionery.', stock: 420 },
+            { id: 38, name: 'Macadamia Nuts', category: 'nuts', price: 5200, image: 'https://images.unsplash.com/photo-1628088062854-d1870b4376d3?w=400&h=300&fit=crop', description: 'Premium macadamia nuts, buttery and rich. The finest quality, perfect for gourmet products.', stock: 380 },
+            { id: 39, name: 'Brazil Nuts', category: 'nuts', price: 3900, image: 'https://images.unsplash.com/photo-1628088062854-d1870b4376d3?w=400&h=300&fit=crop', description: 'Premium Brazil nuts, rich in selenium. Large, creamy texture, premium export quality.', stock: 400 },
+            { id: 40, name: 'Pecans', category: 'nuts', price: 4500, image: 'https://images.unsplash.com/photo-1628088062854-d1870b4376d3?w=400&h=300&fit=crop', description: 'Premium pecans, sweet and buttery. Perfect for baking and snacking, premium quality.', stock: 350 }
+        ];
+
+        function renderProducts(category) {
+            const productsGrid = document.getElementById('productsGrid');
+            if (!productsGrid) return;
+            
+            const filteredProducts = category === 'all' 
+                ? products 
+                : products.filter(p => p.category === category);
+            
+            productsGrid.innerHTML = filteredProducts.map(product => `
+                <div class="product-card" data-product-id="${product.id}">
+                    <div class="product-image">
+                        <img src="${product.image}" alt="${product.name}" onerror="this.src='https://images.unsplash.com/photo-1542838132-92c53300491e?w=400&h=300&fit=crop'">
+                    </div>
+                    <div class="product-info">
+                        <h3>${product.name}</h3>
+                        <p class="product-description">${product.description}</p>
+                        <div class="product-footer">
+                            <span class="product-price">₹${product.price.toLocaleString('en-IN')}</span>
+                            <button class="btn btn-sm add-to-cart" data-product-id="${product.id}">
+                                <i class="fas fa-cart-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            // Add event listeners to add to cart buttons
+            document.querySelectorAll('.add-to-cart').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const productId = parseInt(btn.dataset.productId);
+                    addToCart(productId);
+                });
+            });
+            
+            // Add click event to view product details
+            document.querySelectorAll('.product-card').forEach(card => {
+                card.addEventListener('click', (e) => {
+                    if (!e.target.classList.contains('add-to-cart') && !e.target.closest('.add-to-cart')) {
+                        const productId = parseInt(card.dataset.productId);
+                        showProductDetail(productId);
+                    }
+                });
+            });
+        }
+
+        function showProductDetail(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            
+            const modal = document.getElementById('productModal');
+            const detailDiv = document.getElementById('productDetail');
+            
+            if (!modal || !detailDiv) return;
+            
+            detailDiv.innerHTML = `
+                <div class="product-detail">
+                    <div class="product-detail-image">
+                        <img src="${product.image}" alt="${product.name}">
+                    </div>
+                    <div class="product-detail-info">
+                        <h2>${product.name}</h2>
+                        <p class="product-category">${product.category.charAt(0).toUpperCase() + product.category.slice(1)}</p>
+                        <p class="product-detail-description">${product.description}</p>
+                        <div class="product-detail-specs">
+                            <p><strong>Price:</strong> ₹${product.price.toLocaleString('en-IN')}</p>
+                            <p><strong>Stock:</strong> ${product.stock} units available</p>
+                        </div>
+                        <button class="btn btn-lg add-to-cart-detail" data-product-id="${product.id}">
+                            <i class="fas fa-cart-plus"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            modal.style.display = 'flex';
+            
+            const addBtn = detailDiv.querySelector('.add-to-cart-detail');
+            if (addBtn) {
+                addBtn.addEventListener('click', () => {
+                    addToCart(productId);
+                    modal.style.display = 'none';
+                });
+            }
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            
+            let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            showToast(`${product.name} added to cart!`);
+        }
+
+        // Initialize products on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            updateCartCount();
+            
+            // Initialize products section
+            const productsGrid = document.getElementById('productsGrid');
+            const categoryTabs = document.querySelectorAll('.category-tab');
+            
+            if (productsGrid) {
+                renderProducts('all');
+                
+                // Category filter
+                categoryTabs.forEach(tab => {
+                    tab.addEventListener('click', () => {
+                        categoryTabs.forEach(t => t.classList.remove('active'));
+                        tab.classList.add('active');
+                        renderProducts(tab.dataset.category);
+                    });
+                });
+            }
+            
+            // Close product modal
+            const productModal = document.getElementById('productModal');
+            if (productModal) {
+                window.addEventListener('click', (e) => {
+                    if (e.target === productModal) {
+                        productModal.style.display = 'none';
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
+
